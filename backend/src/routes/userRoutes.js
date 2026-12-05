@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import * as controller from '../controllers/userController.js';
+import { requireAuth } from '../middleware/authMiddleware.js';
+import { validate } from '../middleware/validationMiddleware.js';
+import { profileSchema } from '../validators/noteValidator.js';
+const router = Router();
+router.use(requireAuth);
+router.get('/profile', controller.profile);
+router.put('/profile', validate(profileSchema), controller.updateProfile);
+export default router;
