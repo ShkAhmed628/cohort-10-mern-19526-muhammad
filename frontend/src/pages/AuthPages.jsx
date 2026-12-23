@@ -3,16 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Leaf, Eye, EyeOff, Mail, Lock, UserRound, Check } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-
-function passwordError(password) {
-  if (password.length < 8) return 'Password must be at least 8 characters';
-  if (!/[A-Z]/.test(password)) return 'Password must include a capital letter (A-Z)';
-  if (!/[a-z]/.test(password)) return 'Password must include a small letter (a-z)';
-  if (!/[0-9]/.test(password)) return 'Password must include a number (0-9)';
-  if (!/[!@#$%^&*]/.test(password)) return 'Password must include a special character (! @ # $ % ^ & *)';
-  return '';
-}
-
 function AuthFrame({ children, mode }) {
   return (
     <div className="auth-page">
@@ -71,13 +61,8 @@ export function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
   const submit = async (e) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+    if (!/^\S+@\S+\.\S+$/.test(form.email) || !form.password) {
       toast.error('Enter a valid email and password');
-      return;
-    }
-    const validationError = passwordError(form.password);
-    if (validationError) {
-      toast.error(validationError);
       return;
     }
     setBusy(true);
@@ -173,9 +158,8 @@ export function Signup() {
   });
   const submit = async (e) => {
     e.preventDefault();
-    const validationError = passwordError(f.password);
-    if (validationError) {
-      toast.error(validationError);
+    if (f.password.length < 8) {
+      toast.error('Password must be at least 8 characters');
       return;
     }
     if (f.password !== f.confirm) {

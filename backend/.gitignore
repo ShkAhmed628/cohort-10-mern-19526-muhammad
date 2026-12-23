@@ -1,4 +1,6 @@
-node_modules/
-.env
-coverage/
-npm-debug.log*
+# Lines starting with # are comments
+.env                  # Ignore a specific file
+*.log                 # Ignore all files ending in .log
+node_modules/         # Trailing slash ignores an entire folder
+build/**/temp.txt     # ** matches nested directories at any depth
+!important.log        # ! creates an exception (does not ignore this file)
